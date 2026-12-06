@@ -1,0 +1,389 @@
+[gd_scene format=3 uid="uid://ci67q2afbupmk"]
+
+[ext_resource type="Theme" uid="uid://cjv6bns2dnjr" path="res://assets/theme/theme.tres" id="1_qntvw"]
+[ext_resource type="Script" uid="uid://dhuf0aqm3utg" path="res://scripts/music/music.gd" id="2_3dw7u"]
+[ext_resource type="PackedScene" uid="uid://blwuyprdgdmkc" path="res://scenes/top_bar.tscn" id="3_154te"]
+[ext_resource type="Script" uid="uid://bdbcy6wo83p8j" path="res://scripts/music/timeline.gd" id="5_inoir"]
+[ext_resource type="Script" uid="uid://cuyekiyseaqge" path="res://scripts/music/play_keys.gd" id="7_h42cm"]
+[ext_resource type="PackedScene" uid="uid://c3w7nkrujf8yu" path="res://scenes/status_bar.tscn" id="8_p7e6x"]
+[ext_resource type="Script" uid="uid://ydwu3tr384gh" path="res://scripts/music/voices.gd" id="9_y3f4e"]
+[ext_resource type="Script" uid="uid://dnlwgkdq8pwuc" path="res://scripts/music/loop_renderer.gd" id="10_ehdtx"]
+[ext_resource type="Texture2D" uid="uid://0eooiif4nuke" path="res://assets/art/export/icons/arrow_down.png" id="icons_arrow_down"]
+[ext_resource type="PackedScene" uid="uid://qcfskboms08g" path="res://scenes/kept_row.tscn" id="kept_row"]
+[ext_resource type="Script" uid="uid://do6khokemyuwm" path="res://scripts/shared/responsive.gd" id="responsive"]
+
+[node name="Music" type="Control" unique_id=342522397]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_qntvw")
+script = ExtResource("2_3dw7u")
+
+[node name="Background" type="Panel" parent="." unique_id=1200686]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"Background"
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1119479591]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=1539959511]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" parent="Margin/Layout" unique_id=247812362 instance=ExtResource("3_154te")]
+unique_name_in_owner = true
+layout_mode = 2
+tool = "Music"
+
+[node name="Undo" parent="Margin/Layout/Header" index="5" unique_id=1041953156]
+tooltip_text = "Remove the last recording (Ctrl+Z)"
+
+[node name="Redo" parent="Margin/Layout/Header" index="6" unique_id=1670866779]
+disabled = true
+
+[node name="File" parent="Margin/Layout/Header" index="7" unique_id=1521608080]
+popup/item_0/disabled = true
+popup/item_1/disabled = true
+
+[node name="Song" type="HBoxContainer" parent="Margin/Layout" unique_id=1379675720]
+custom_maximum_size = Vector2(-1, 220)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Tracks" type="VBoxContainer" parent="Margin/Layout/Song" unique_id=731094217]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Ruler" type="Control" parent="Margin/Layout/Song/Tracks" unique_id=318274868]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+
+[node name="TrackRows" type="VBoxContainer" parent="Margin/Layout/Song/Tracks" unique_id=703563554]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 2
+
+[node name="Piano" type="HBoxContainer" parent="Margin/Layout/Song/Tracks/TrackRows" unique_id=626175570]
+custom_minimum_size = Vector2(112, 24)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Mute" type="Button" parent="Margin/Layout/Song/Tracks/TrackRows/Piano" unique_id=2113051423]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Mute or unmute"
+theme_type_variation = &"Selected"
+text = "on"
+
+[node name="Name" type="Button" parent="Margin/Layout/Song/Tracks/TrackRows/Piano" unique_id=528416144]
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Play this instrument"
+text = "Piano"
+clip_text = true
+
+[node name="Menu" type="Button" parent="Margin/Layout/Song/Tracks/TrackRows/Piano" unique_id=32201399]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Choose another sound"
+icon = ExtResource("icons_arrow_down")
+icon_alignment = 1
+
+[node name="Bass" type="HBoxContainer" parent="Margin/Layout/Song/Tracks/TrackRows" unique_id=2140365195]
+custom_minimum_size = Vector2(112, 24)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Mute" type="Button" parent="Margin/Layout/Song/Tracks/TrackRows/Bass" unique_id=710455819]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Mute or unmute"
+theme_type_variation = &"Selected"
+text = "on"
+
+[node name="Name" type="Button" parent="Margin/Layout/Song/Tracks/TrackRows/Bass" unique_id=699295422]
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Play this instrument"
+text = "Bass"
+clip_text = true
+
+[node name="Menu" type="Button" parent="Margin/Layout/Song/Tracks/TrackRows/Bass" unique_id=142712740]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Choose another sound"
+icon = ExtResource("icons_arrow_down")
+icon_alignment = 1
+
+[node name="Synth" type="HBoxContainer" parent="Margin/Layout/Song/Tracks/TrackRows" unique_id=2089980021]
+custom_minimum_size = Vector2(112, 24)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Mute" type="Button" parent="Margin/Layout/Song/Tracks/TrackRows/Synth" unique_id=1224497714]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Mute or unmute"
+theme_type_variation = &"Selected"
+text = "on"
+
+[node name="Name" type="Button" parent="Margin/Layout/Song/Tracks/TrackRows/Synth" unique_id=854960347]
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Play this instrument"
+text = "Synth"
+clip_text = true
+
+[node name="Menu" type="Button" parent="Margin/Layout/Song/Tracks/TrackRows/Synth" unique_id=2007099576]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Choose another sound"
+icon = ExtResource("icons_arrow_down")
+icon_alignment = 1
+
+[node name="Drums" type="HBoxContainer" parent="Margin/Layout/Song/Tracks/TrackRows" unique_id=1960018571]
+custom_minimum_size = Vector2(112, 24)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Mute" type="Button" parent="Margin/Layout/Song/Tracks/TrackRows/Drums" unique_id=1916922339]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Mute or unmute"
+theme_type_variation = &"Selected"
+text = "on"
+
+[node name="Name" type="Button" parent="Margin/Layout/Song/Tracks/TrackRows/Drums" unique_id=275156724]
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Play this instrument"
+text = "Drums"
+clip_text = true
+
+[node name="Menu" type="Button" parent="Margin/Layout/Song/Tracks/TrackRows/Drums" unique_id=1466489595]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Choose another sound"
+icon = ExtResource("icons_arrow_down")
+icon_alignment = 1
+
+[node name="Foot" type="Control" parent="Margin/Layout/Song/Tracks" unique_id=763503883]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="Frame" type="PanelContainer" parent="Margin/Layout/Song" unique_id=2127801004]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Timeline" type="Control" parent="Margin/Layout/Song/Frame" unique_id=240106305]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Right-click or hold a note to erase it"
+script = ExtResource("5_inoir")
+
+[node name="Body" type="BoxContainer" parent="Margin/Layout" unique_id=758901821]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+vertical = true
+script = ExtResource("responsive")
+
+[node name="Controls" type="PanelContainer" parent="Margin/Layout/Body" unique_id=319898771]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"Box"
+
+[node name="Column" type="VBoxContainer" parent="Margin/Layout/Body/Controls" unique_id=539914329]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Heading" type="PanelContainer" parent="Margin/Layout/Body/Controls/Column" unique_id=1680351777]
+layout_mode = 2
+theme_type_variation = &"Heading"
+
+[node name="Line" type="HBoxContainer" parent="Margin/Layout/Body/Controls/Column/Heading" unique_id=129213426]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Instrument" type="Label" parent="Margin/Layout/Body/Controls/Column/Heading/Line" unique_id=1299667514]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Piano"
+vertical_alignment = 1
+
+[node name="Slower" type="Button" parent="Margin/Layout/Body/Controls/Column/Heading/Line" unique_id=1653631771]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "Slower"
+text = "-"
+
+[node name="Tempo" type="Label" parent="Margin/Layout/Body/Controls/Column/Heading/Line" unique_id=744269773]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+tooltip_text = "Beats per minute"
+mouse_filter = 1
+text = "120 BPM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Faster" type="Button" parent="Margin/Layout/Body/Controls/Column/Heading/Line" unique_id=1195804308]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "Faster"
+text = "+"
+
+[node name="Pad" type="MarginContainer" parent="Margin/Layout/Body/Controls/Column" unique_id=1687858521]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="Keys" type="Control" parent="Margin/Layout/Body/Controls/Column/Pad" unique_id=1131259715]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+script = ExtResource("7_h42cm")
+
+[node name="Bottom" type="VBoxContainer" parent="Margin/Layout/Body" unique_id=98162810]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Actions" type="BoxContainer" parent="Margin/Layout/Body/Bottom" unique_id=752501694]
+layout_mode = 2
+theme_override_constants/separation = 4
+script = ExtResource("responsive")
+vertical_when_wide = true
+
+[node name="Play" type="Button" parent="Margin/Layout/Body/Bottom/Actions" unique_id=1779083922]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Play"
+
+[node name="Rec" type="Button" parent="Margin/Layout/Body/Bottom/Actions" unique_id=2097874284]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "Record (R)"
+text = "Rec"
+
+[node name="Clear" type="Button" parent="Margin/Layout/Body/Bottom/Actions" unique_id=1886502490]
+custom_minimum_size = Vector2(152, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "Remove every note on this track"
+text = "Clear"
+
+[node name="Kept" parent="Margin/Layout/Body/Bottom" unique_id=1157022918 instance=ExtResource("kept_row")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+hide_when_wide = true
+
+[node name="Hint" parent="Margin/Layout/Body/Bottom/Kept" index="1" unique_id=1321170782]
+text = "keep sounds in SFX to use them here"
+
+[node name="Status" parent="Margin/Layout" unique_id=1781801294 instance=ExtResource("8_p7e6x")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Player" type="AudioStreamPlayer" parent="." unique_id=1024907576]
+unique_name_in_owner = true
+
+[node name="Voices" type="Node" parent="." unique_id=1977364893]
+unique_name_in_owner = true
+script = ExtResource("9_y3f4e")
+
+[node name="Renderer" type="Node" parent="." unique_id=798807315]
+unique_name_in_owner = true
+script = ExtResource("10_ehdtx")
+
+[node name="Menu" type="PopupMenu" parent="." unique_id=2127274732]
+unique_name_in_owner = true
+
+[node name="Dialog" type="FileDialog" parent="." unique_id=1777259613]
+unique_name_in_owner = true
+access = 2
+filters = PackedStringArray("*.wav ; WAV audio")
+use_native_dialog = true
+favorites_enabled = false
+recent_list_enabled = false
+layout_toggle_enabled = false
+
+[connection signal="pressed" from="Margin/Layout/Header/Undo" to="." method="undo_take"]
+[connection signal="pressed" from="Margin/Layout/Header/Export" to="." method="export_loop"]
+[connection signal="pressed" from="Margin/Layout/Song/Tracks/TrackRows/Piano/Mute" to="." method="toggle_mute" binds= [0]]
+[connection signal="pressed" from="Margin/Layout/Song/Tracks/TrackRows/Piano/Name" to="." method="select_track" binds= [0]]
+[connection signal="pressed" from="Margin/Layout/Song/Tracks/TrackRows/Piano/Menu" to="." method="_open_sounds" binds= [0]]
+[connection signal="pressed" from="Margin/Layout/Song/Tracks/TrackRows/Bass/Mute" to="." method="toggle_mute" binds= [1]]
+[connection signal="pressed" from="Margin/Layout/Song/Tracks/TrackRows/Bass/Name" to="." method="select_track" binds= [1]]
+[connection signal="pressed" from="Margin/Layout/Song/Tracks/TrackRows/Bass/Menu" to="." method="_open_sounds" binds= [1]]
+[connection signal="pressed" from="Margin/Layout/Song/Tracks/TrackRows/Synth/Mute" to="." method="toggle_mute" binds= [2]]
+[connection signal="pressed" from="Margin/Layout/Song/Tracks/TrackRows/Synth/Name" to="." method="select_track" binds= [2]]
+[connection signal="pressed" from="Margin/Layout/Song/Tracks/TrackRows/Synth/Menu" to="." method="_open_sounds" binds= [2]]
+[connection signal="pressed" from="Margin/Layout/Song/Tracks/TrackRows/Drums/Mute" to="." method="toggle_mute" binds= [3]]
+[connection signal="pressed" from="Margin/Layout/Song/Tracks/TrackRows/Drums/Name" to="." method="select_track" binds= [3]]
+[connection signal="erase_requested" from="Margin/Layout/Song/Frame/Timeline" to="." method="_on_erase_requested"]
+[connection signal="track_picked" from="Margin/Layout/Song/Frame/Timeline" to="." method="select_track"]
+[connection signal="pressed" from="Margin/Layout/Body/Controls/Column/Heading/Line/Slower" to="." method="change_tempo" binds= [-5]]
+[connection signal="pressed" from="Margin/Layout/Body/Controls/Column/Heading/Line/Faster" to="." method="change_tempo" binds= [5]]
+[connection signal="note_down" from="Margin/Layout/Body/Controls/Column/Pad/Keys" to="." method="note_down"]
+[connection signal="note_up" from="Margin/Layout/Body/Controls/Column/Pad/Keys" to="." method="note_up"]
+[connection signal="pressed" from="Margin/Layout/Body/Bottom/Actions/Play" to="." method="toggle_play"]
+[connection signal="pressed" from="Margin/Layout/Body/Bottom/Actions/Rec" to="." method="record"]
+[connection signal="pressed" from="Margin/Layout/Body/Bottom/Actions/Clear" to="." method="clear_track"]
+[connection signal="chosen" from="Margin/Layout/Body/Bottom/Kept/Shelf" to="." method="_on_kept_chosen"]
+[connection signal="mixed" from="Renderer" to="." method="_on_mixed"]
+[connection signal="id_pressed" from="Menu" to="." method="_on_instrument_picked"]
+[connection signal="file_selected" from="Dialog" to="." method="write_loop"]
+
+[editable path="Margin/Layout/Header"]
+[editable path="Margin/Layout/Body/Bottom/Kept"]

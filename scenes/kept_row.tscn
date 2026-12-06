@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://qcfskboms08g"]
+
+[ext_resource type="Theme" uid="uid://cjv6bns2dnjr" path="res://assets/theme/theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://tkelmtdk3usm" path="res://scripts/sfx/shelf.gd" id="2_shelf"]
+[ext_resource type="Script" uid="uid://do6khokemyuwm" path="res://scripts/shared/responsive.gd" id="responsive"]
+
+[node name="Kept" type="BoxContainer" unique_id=290072761 node_paths=PackedStringArray("grid")]
+custom_minimum_size = Vector2(0, 24)
+theme = ExtResource("1_theme")
+theme_override_constants/separation = 6
+script = ExtResource("responsive")
+vertical_when_wide = true
+grid = NodePath("Shelf")
+
+[node name="Shelf" type="GridContainer" parent="." unique_id=596764615]
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 8
+script = ExtResource("2_shelf")
+
+[node name="Slot1" type="Button" parent="Shelf" unique_id=1838789611]
+visible = false
+custom_minimum_size = Vector2(52, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Click to use, right-click or hold to remove"
+clip_text = true
+
+[node name="Slot2" type="Button" parent="Shelf" unique_id=1433422090]
+visible = false
+custom_minimum_size = Vector2(52, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Click to use, right-click or hold to remove"
+clip_text = true
+
+[node name="Slot3" type="Button" parent="Shelf" unique_id=207291373]
+visible = false
+custom_minimum_size = Vector2(52, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Click to use, right-click or hold to remove"
+clip_text = true
+
+[node name="Slot4" type="Button" parent="Shelf" unique_id=707907184]
+visible = false
+custom_minimum_size = Vector2(52, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Click to use, right-click or hold to remove"
+clip_text = true
+
+[node name="Slot5" type="Button" parent="Shelf" unique_id=921777810]
+visible = false
+custom_minimum_size = Vector2(52, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Click to use, right-click or hold to remove"
+clip_text = true
+
+[node name="Slot6" type="Button" parent="Shelf" unique_id=600138731]
+visible = false
+custom_minimum_size = Vector2(52, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Click to use, right-click or hold to remove"
+clip_text = true
+
+[node name="Slot7" type="Button" parent="Shelf" unique_id=1682468]
+visible = false
+custom_minimum_size = Vector2(52, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Click to use, right-click or hold to remove"
+clip_text = true
+
+[node name="Slot8" type="Button" parent="Shelf" unique_id=650799739]
+visible = false
+custom_minimum_size = Vector2(52, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Click to use, right-click or hold to remove"
+clip_text = true
+
+[node name="Hint" type="Label" parent="." unique_id=1321170782]
+modulate = Color(1, 1, 1, 0.65)
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "press Keep to save a sound"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[connection signal="gui_input" from="Shelf/Slot1" to="Shelf" method="_on_slot_input" binds= [0]]
+[connection signal="pressed" from="Shelf/Slot1" to="Shelf" method="_on_pressed" binds= [0]]
+[connection signal="gui_input" from="Shelf/Slot2" to="Shelf" method="_on_slot_input" binds= [1]]
+[connection signal="pressed" from="Shelf/Slot2" to="Shelf" method="_on_pressed" binds= [1]]
+[connection signal="gui_input" from="Shelf/Slot3" to="Shelf" method="_on_slot_input" binds= [2]]
+[connection signal="pressed" from="Shelf/Slot3" to="Shelf" method="_on_pressed" binds= [2]]
+[connection signal="gui_input" from="Shelf/Slot4" to="Shelf" method="_on_slot_input" binds= [3]]
+[connection signal="pressed" from="Shelf/Slot4" to="Shelf" method="_on_pressed" binds= [3]]
+[connection signal="gui_input" from="Shelf/Slot5" to="Shelf" method="_on_slot_input" binds= [4]]
+[connection signal="pressed" from="Shelf/Slot5" to="Shelf" method="_on_pressed" binds= [4]]
+[connection signal="gui_input" from="Shelf/Slot6" to="Shelf" method="_on_slot_input" binds= [5]]
+[connection signal="pressed" from="Shelf/Slot6" to="Shelf" method="_on_pressed" binds= [5]]
+[connection signal="gui_input" from="Shelf/Slot7" to="Shelf" method="_on_slot_input" binds= [6]]
+[connection signal="pressed" from="Shelf/Slot7" to="Shelf" method="_on_pressed" binds= [6]]
+[connection signal="gui_input" from="Shelf/Slot8" to="Shelf" method="_on_slot_input" binds= [7]]
+[connection signal="pressed" from="Shelf/Slot8" to="Shelf" method="_on_pressed" binds= [7]]

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c3w7nkrujf8yu"]
+
+[ext_resource type="Theme" uid="uid://cjv6bns2dnjr" path="res://assets/theme/theme.tres" id="1_tndxx"]
+[ext_resource type="Script" uid="uid://5vrlv42x4nt3" path="res://scripts/shared/status_bar.gd" id="2_feayc"]
+
+[node name="StatusBar" type="PanelContainer" unique_id=1781801294]
+custom_minimum_size = Vector2(0, 16)
+theme = ExtResource("1_tndxx")
+theme_type_variation = &"StatusBar"
+script = ExtResource("2_feayc")
+
+[node name="Text" type="Label" parent="." unique_id=751835425]
+unique_name_in_owner = true
+layout_mode = 2
+vertical_alignment = 1
+clip_text = true

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://begdb6bjq11xf"]
+
+[ext_resource type="Script" uid="uid://csfs82mn6l3o0" path="res://scripts/app/app.gd" id="1_dmsei"]
+[ext_resource type="PackedScene" uid="uid://d4ke4fesg0jp8" path="res://scenes/sfx.tscn" id="2_cl6f3"]
+[ext_resource type="PackedScene" uid="uid://ci67q2afbupmk" path="res://scenes/music.tscn" id="3_awiwq"]
+[ext_resource type="PackedScene" uid="uid://budjowroytv3v" path="res://scenes/credits.tscn" id="4_credits"]
+
+[node name="App" type="Control" unique_id=687853784]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_behavior_recursive = 1
+script = ExtResource("1_dmsei")
+
+[node name="Sfx" parent="." unique_id=1116592000 instance=ExtResource("2_cl6f3")]
+layout_mode = 1
+
+[node name="Music" parent="." unique_id=1335625399 instance=ExtResource("3_awiwq")]
+layout_mode = 1
+
+[node name="Credits" parent="." unique_id=53851932 instance=ExtResource("4_credits")]
+visible = false
+layout_mode = 1
+
+[node name="SaveTimer" type="Timer" parent="." unique_id=1110043884]
+one_shot = true
+
+[connection signal="edited" from="Music" to="SaveTimer" method="start"]
+[connection signal="closed" from="Credits" to="." method="hide_credits"]
+[connection signal="timeout" from="SaveTimer" to="." method="save"]

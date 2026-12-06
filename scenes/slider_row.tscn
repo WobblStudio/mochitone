@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cqi2e6ec80fuv"]
+
+[ext_resource type="Theme" uid="uid://cjv6bns2dnjr" path="res://assets/theme/theme.tres" id="1_2emos"]
+[ext_resource type="Script" uid="uid://bhyamjl1mkiqr" path="res://scripts/sfx/slider_row.gd" id="2_qxwo2"]
+
+[node name="SliderRow" type="PanelContainer" unique_id=706299671]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_2emos")
+theme_type_variation = &"Row"
+script = ExtResource("2_qxwo2")
+
+[node name="Line" type="HBoxContainer" parent="." unique_id=1582804802]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Line" unique_id=73805351]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "Name"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="Line" unique_id=468141430]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+max_value = 1.0
+step = 0.01
+
+[node name="Readout" type="Label" parent="Line" unique_id=250837213]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+size_flags_vertical = 1
+text = "-"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Settle" type="Timer" parent="." unique_id=425166772]
+unique_name_in_owner = true
+wait_time = 0.2
+one_shot = true
+
+[connection signal="mouse_entered" from="." to="." method="_set_hovered" binds= [true]]
+[connection signal="mouse_exited" from="." to="." method="_set_hovered" binds= [false]]
+[connection signal="drag_ended" from="Line/Slider" to="." method="_on_drag_ended"]
+[connection signal="drag_started" from="Line/Slider" to="." method="_on_drag_started"]
+[connection signal="gui_input" from="Line/Slider" to="." method="_on_slider_input"]
+[connection signal="value_changed" from="Line/Slider" to="." method="_on_value_changed"]
+[connection signal="timeout" from="Settle" to="." method="_on_settled"]
