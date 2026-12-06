@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://blwuyprdgdmkc"]
+
+[ext_resource type="Theme" uid="uid://cjv6bns2dnjr" path="res://assets/theme/theme.tres" id="1_ch1ap"]
+[ext_resource type="Script" uid="uid://6ehgffbqm8p8" path="res://scripts/shared/top_bar.gd" id="2_t8k76"]
+[ext_resource type="Texture2D" uid="uid://d0geen2ksjpac" path="res://assets/art/export/mochi.png" id="mochi"]
+
+[node name="TopBar" type="HBoxContainer" unique_id=247812362]
+custom_minimum_size = Vector2(0, 24)
+theme = ExtResource("1_ch1ap")
+theme_override_constants/separation = 4
+script = ExtResource("2_t8k76")
+
+[node name="Logo" type="TextureRect" parent="." unique_id=2067355073]
+layout_mode = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+texture = ExtResource("mochi")
+stretch_mode = 3
+
+[node name="Title" type="Label" parent="." unique_id=1107846313]
+layout_mode = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Title"
+text = "MOCHITONE"
+vertical_alignment = 1
+
+[node name="SfxTool" type="Button" parent="." unique_id=105075812]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+text = "SFX"
+
+[node name="MusicTool" type="Button" parent="." unique_id=1324461658]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+text = "Music"
+
+[node name="Spring1" type="Control" parent="." unique_id=443212503]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Undo" type="Button" parent="." unique_id=1041953156]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+text = "Undo"
+
+[node name="Redo" type="Button" parent="." unique_id=1670866779]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+tooltip_text = "Redo (Ctrl+Y)"
+text = "Redo"
+
+[node name="File" type="MenuButton" parent="." unique_id=1521608080]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+text = "File"
+flat = false
+item_count = 3
+popup/item_0/text = "Open .sfxr   Ctrl+O"
+popup/item_0/id = 0
+popup/item_1/text = "Save .sfxr   Ctrl+S"
+popup/item_1/id = 1
+popup/item_2/text = "Credits"
+popup/item_2/id = 2
+
+[node name="Export" type="Button" parent="." unique_id=1608367453]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+tooltip_text = "Export as a WAV file (Ctrl+E)"
+text = "Export"
+
+[connection signal="gui_input" from="Logo" to="." method="_on_logo_input"]
+[connection signal="gui_input" from="Title" to="." method="_on_logo_input"]
+[connection signal="pressed" from="SfxTool" to="." method="_on_tool_pressed" binds= ["SFX"]]
+[connection signal="pressed" from="MusicTool" to="." method="_on_tool_pressed" binds= ["Music"]]

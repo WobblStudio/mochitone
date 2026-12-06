@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://budjowroytv3v"]
+
+[ext_resource type="Theme" uid="uid://cjv6bns2dnjr" path="res://assets/theme/theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://bi3iw74xnt3td" path="res://scripts/shared/credits.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://d0geen2ksjpac" path="res://assets/art/export/mochi.png" id="mochi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_text"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+
+[node name="Credits" type="Control" unique_id=1032232033]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="Panel" parent="." unique_id=1550750457]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Background"
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="PanelContainer" parent="Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(420, 0)
+theme_type_variation = &"Box"
+
+[node name="Margin" type="MarginContainer" parent="Center/Box"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Lines" type="VBoxContainer" parent="Center/Box/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Top" type="VBoxContainer" parent="Center/Box/Margin/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Logo" type="TextureRect" parent="Center/Box/Margin/Lines/Top"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+texture = ExtResource("mochi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Center/Box/Margin/Lines/Top"]
+layout_mode = 2
+theme_type_variation = &"Title"
+theme_override_font_sizes/font_size = 16
+text = "MOCHITONE"
+horizontal_alignment = 1
+
+[node name="Made" type="Label" parent="Center/Box/Margin/Lines/Top"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Made by: WobblStudio"
+horizontal_alignment = 1
+
+[node name="Built" type="VBoxContainer" parent="Center/Box/Margin/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="B0" type="Label" parent="Center/Box/Margin/Lines/Built"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Engine: Godot"
+horizontal_alignment = 1
+
+[node name="B1" type="Label" parent="Center/Box/Margin/Lines/Built"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Sound: gdfxr by Haoyu Qiu"
+horizontal_alignment = 1
+
+[node name="B2" type="Label" parent="Center/Box/Margin/Lines/Built"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Original: sfxr by DrPetter"
+horizontal_alignment = 1
+
+[node name="B3" type="Label" parent="Center/Box/Margin/Lines/Built"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Font: Silkscreen"
+horizontal_alignment = 1
+
+[node name="Use" type="VBoxContainer" parent="Center/Box/Margin/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="U0" type="Label" parent="Center/Box/Margin/Lines/Use"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Code: MIT"
+horizontal_alignment = 1
+
+[node name="U1" type="Label" parent="Center/Box/Margin/Lines/Use"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Art: CC BY-SA 4.0"
+horizontal_alignment = 1
+
+[node name="U2" type="Label" parent="Center/Box/Margin/Lines/Use"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Your sounds: yours to use"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Box/Margin/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Site" type="Button" parent="Center/Box/Margin/Lines/Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Website"
+
+[node name="Licenses" type="Button" parent="Center/Box/Margin/Lines/Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Licenses"
+
+[node name="Close" type="Button" parent="Center/Box/Margin/Lines/Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Close"
+
+[node name="LicenseView" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="Panel" parent="LicenseView"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Background"
+
+[node name="Margin" type="MarginContainer" parent="LicenseView"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Lines" type="VBoxContainer" parent="LicenseView/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Frame" type="PanelContainer" parent="LicenseView/Margin/Lines"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"Box"
+
+[node name="Text" type="TextEdit" parent="LicenseView/Margin/Lines/Frame"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_readonly_color = Color(0.2941176, 0.1960784, 0.2235294, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_text")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_text")
+editable = false
+context_menu_enabled = false
+shortcut_keys_enabled = false
+virtual_keyboard_enabled = false
+drag_and_drop_selection_enabled = false
+wrap_mode = 1
+
+[node name="Back" type="Button" parent="LicenseView/Margin/Lines"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+theme_override_font_sizes/font_size = 16
+text = "Back"
+
+[connection signal="pressed" from="Center/Box/Margin/Lines/Buttons/Site" to="." method="_on_site_pressed"]
+[connection signal="pressed" from="Center/Box/Margin/Lines/Buttons/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Center/Box/Margin/Lines/Buttons/Licenses" to="." method="_on_licenses_pressed"]
+[connection signal="pressed" from="LicenseView/Margin/Lines/Back" to="." method="_on_back_pressed"]

@@ -1,0 +1,668 @@
+[gd_scene format=3 uid="uid://d4ke4fesg0jp8"]
+
+[ext_resource type="Theme" uid="uid://cjv6bns2dnjr" path="res://assets/theme/theme.tres" id="1_45iok"]
+[ext_resource type="Script" uid="uid://svk8dy5d04pm" path="res://scripts/sfx/sfx.gd" id="2_g6aud"]
+[ext_resource type="PackedScene" uid="uid://blwuyprdgdmkc" path="res://scenes/top_bar.tscn" id="3_5fdee"]
+[ext_resource type="Script" uid="uid://doqoxepscv6qp" path="res://scripts/sfx/pads.gd" id="5_lplwo"]
+[ext_resource type="Script" uid="uid://c6cjtj6yltbci" path="res://scripts/sfx/wave_screen.gd" id="16_qlc3p"]
+[ext_resource type="Script" uid="uid://doc1j3rduog8q" path="res://scripts/sfx/sound_panel.gd" id="18_tem8r"]
+[ext_resource type="PackedScene" uid="uid://cqi2e6ec80fuv" path="res://scenes/slider_row.tscn" id="19_8vdpa"]
+[ext_resource type="Script" uid="uid://cmtjyt8dkjlrq" path="res://scripts/sfx/advanced_panel.gd" id="20_vpu7b"]
+[ext_resource type="PackedScene" uid="uid://c3w7nkrujf8yu" path="res://scenes/status_bar.tscn" id="22_nptus"]
+[ext_resource type="Script" uid="uid://dp2rpilljdbfw" path="res://scripts/sfx/sound_files.gd" id="26_qydut"]
+[ext_resource type="Script" uid="uid://4u8eh8tcgp2j" path="res://scripts/sfx/background_render.gd" id="27_dqu0s"]
+[ext_resource type="Texture2D" uid="uid://bw3xte7ab236g" path="res://assets/art/export/icons/wave_noise.png" id="icons_wave_noise"]
+[ext_resource type="Texture2D" uid="uid://3183h2xly3ji" path="res://assets/art/export/icons/wave_saw.png" id="icons_wave_saw"]
+[ext_resource type="Texture2D" uid="uid://cd5ing8w5wooc" path="res://assets/art/export/icons/wave_sine.png" id="icons_wave_sine"]
+[ext_resource type="Texture2D" uid="uid://baq6pe6xeuhd6" path="res://assets/art/export/icons/wave_square.png" id="icons_wave_square"]
+[ext_resource type="PackedScene" uid="uid://qcfskboms08g" path="res://scenes/kept_row.tscn" id="kept_row"]
+[ext_resource type="Script" uid="uid://do6khokemyuwm" path="res://scripts/shared/responsive.gd" id="responsive"]
+
+[node name="Sfx" type="Control" unique_id=1573927316]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_45iok")
+script = ExtResource("2_g6aud")
+
+[node name="Background" type="Panel" parent="." unique_id=40595971]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"Background"
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=516745718]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=2049570901]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" parent="Margin/Layout" unique_id=247812362 instance=ExtResource("3_5fdee")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Body" type="BoxContainer" parent="Margin/Layout" unique_id=2135867481]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+vertical = true
+script = ExtResource("responsive")
+
+[node name="Main" type="VBoxContainer" parent="Margin/Layout/Body" unique_id=1112559677]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Pads" type="HBoxContainer" parent="Margin/Layout/Body/Main" unique_id=787053236]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+script = ExtResource("5_lplwo")
+
+[node name="Coin" type="Button" parent="Margin/Layout/Body/Main/Pads" unique_id=1213354364]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Coin"
+
+[node name="Key" type="Label" parent="Margin/Layout/Body/Main/Pads/Coin" unique_id=198406216]
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = 1.0
+offset_right = -5.0
+offset_bottom = 12.0
+text = "1"
+vertical_alignment = 1
+
+[node name="Laser" type="Button" parent="Margin/Layout/Body/Main/Pads" unique_id=2033246004]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Laser"
+
+[node name="Key" type="Label" parent="Margin/Layout/Body/Main/Pads/Laser" unique_id=77015904]
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = 1.0
+offset_right = -5.0
+offset_bottom = 12.0
+text = "2"
+vertical_alignment = 1
+
+[node name="Explode" type="Button" parent="Margin/Layout/Body/Main/Pads" unique_id=1763757602]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Explode"
+
+[node name="Key" type="Label" parent="Margin/Layout/Body/Main/Pads/Explode" unique_id=287962692]
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = 1.0
+offset_right = -5.0
+offset_bottom = 12.0
+text = "3"
+vertical_alignment = 1
+
+[node name="Power" type="Button" parent="Margin/Layout/Body/Main/Pads" unique_id=915831645]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Power"
+
+[node name="Key" type="Label" parent="Margin/Layout/Body/Main/Pads/Power" unique_id=473256420]
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = 1.0
+offset_right = -5.0
+offset_bottom = 12.0
+text = "4"
+vertical_alignment = 1
+
+[node name="Hit" type="Button" parent="Margin/Layout/Body/Main/Pads" unique_id=1101836830]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hit"
+
+[node name="Key" type="Label" parent="Margin/Layout/Body/Main/Pads/Hit" unique_id=600907572]
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = 1.0
+offset_right = -5.0
+offset_bottom = 12.0
+text = "5"
+vertical_alignment = 1
+
+[node name="Jump" type="Button" parent="Margin/Layout/Body/Main/Pads" unique_id=833261885]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Jump"
+
+[node name="Key" type="Label" parent="Margin/Layout/Body/Main/Pads/Jump" unique_id=273725462]
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = 1.0
+offset_right = -5.0
+offset_bottom = 12.0
+text = "6"
+vertical_alignment = 1
+
+[node name="Blip" type="Button" parent="Margin/Layout/Body/Main/Pads" unique_id=907570576]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Blip"
+
+[node name="Key" type="Label" parent="Margin/Layout/Body/Main/Pads/Blip" unique_id=1422442555]
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = 1.0
+offset_right = -5.0
+offset_bottom = 12.0
+text = "7"
+vertical_alignment = 1
+
+[node name="Random" type="Button" parent="Margin/Layout/Body/Main/Pads" unique_id=1278609828]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Random"
+
+[node name="Key" type="Label" parent="Margin/Layout/Body/Main/Pads/Random" unique_id=1976502259]
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = 1.0
+offset_right = -5.0
+offset_bottom = 12.0
+text = "8"
+vertical_alignment = 1
+
+[node name="Frame" type="PanelContainer" parent="Margin/Layout/Body/Main" unique_id=1714584700]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Screen" type="Control" parent="Margin/Layout/Body/Main/Frame" unique_id=1318876535]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("16_qlc3p")
+
+[node name="Controls" type="PanelContainer" parent="Margin/Layout/Body/Main" unique_id=30083182]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"Box"
+
+[node name="Column" type="VBoxContainer" parent="Margin/Layout/Body/Main/Controls" unique_id=1493922308]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Heading" type="PanelContainer" parent="Margin/Layout/Body/Main/Controls/Column" unique_id=1971133716]
+layout_mode = 2
+theme_type_variation = &"Heading"
+
+[node name="Line" type="HBoxContainer" parent="Margin/Layout/Body/Main/Controls/Column/Heading" unique_id=744557439]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="Tabs" type="HBoxContainer" parent="Margin/Layout/Body/Main/Controls/Column/Heading/Line" unique_id=941142874]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Shape" type="Button" parent="Margin/Layout/Body/Main/Controls/Column/Heading/Line/Tabs" unique_id=1552389670]
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+text = "Shape"
+
+[node name="Pitch" type="Button" parent="Margin/Layout/Body/Main/Controls/Column/Heading/Line/Tabs" unique_id=1862974378]
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+text = "Pitch"
+
+[node name="Tone" type="Button" parent="Margin/Layout/Body/Main/Controls/Column/Heading/Line/Tabs" unique_id=1353583460]
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+text = "Tone"
+
+[node name="Filters" type="Button" parent="Margin/Layout/Body/Main/Controls/Column/Heading/Line/Tabs" unique_id=197289522]
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+text = "Filters"
+
+[node name="Simple" type="Button" parent="Margin/Layout/Body/Main/Controls/Column/Heading/Line" unique_id=154245498]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+theme_type_variation = &"Selected"
+text = "Simple"
+
+[node name="AdvancedMode" type="Button" parent="Margin/Layout/Body/Main/Controls/Column/Heading/Line" unique_id=1026654099]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+text = "Advanced"
+
+[node name="Pad" type="MarginContainer" parent="Margin/Layout/Body/Main/Controls/Column" unique_id=341370238]
+custom_minimum_size = Vector2(0, 142)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="Sliders" type="VBoxContainer" parent="Margin/Layout/Body/Main/Controls/Column/Pad" unique_id=463706496]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+script = ExtResource("18_tem8r")
+keep_audible = true
+
+[node name="Pitch" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Sliders" unique_id=706299671 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+size_flags_vertical = 1
+property = "p_base_freq"
+title = "Pitch"
+explanation = "low to high"
+lowest = 0.05
+label_width = 44
+
+[node name="Length" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Sliders" unique_id=552483400 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+size_flags_vertical = 1
+property = "p_env_decay"
+title = "Length"
+explanation = "short to long"
+lowest = 0.05
+label_width = 44
+
+[node name="Volume" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Sliders" unique_id=73479849 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+size_flags_vertical = 1
+property = "sound_vol"
+title = "Volume"
+explanation = "quiet to loud"
+lowest = 0.05
+label_width = 44
+
+[node name="Advanced" type="VBoxContainer" parent="Margin/Layout/Body/Main/Controls/Column/Pad" unique_id=1769138478]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+script = ExtResource("20_vpu7b")
+
+[node name="Pages" type="HBoxContainer" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced" unique_id=1443489040]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="ShapePage" type="VBoxContainer" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages" unique_id=1340674362]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Waves" type="HBoxContainer" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage" unique_id=211942691]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Heading" type="Label" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage/Waves" unique_id=776482900]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+text = " Wave"
+vertical_alignment = 1
+
+[node name="Square" type="Button" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage/Waves" unique_id=738770327]
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+tooltip_text = "Square wave"
+icon = ExtResource("icons_wave_square")
+icon_alignment = 1
+
+[node name="Saw" type="Button" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage/Waves" unique_id=1288183457]
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+tooltip_text = "Saw wave"
+icon = ExtResource("icons_wave_saw")
+icon_alignment = 1
+
+[node name="Sine" type="Button" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage/Waves" unique_id=1696615033]
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+tooltip_text = "Sine wave"
+icon = ExtResource("icons_wave_sine")
+icon_alignment = 1
+
+[node name="Noise" type="Button" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage/Waves" unique_id=18692442]
+custom_minimum_size = Vector2(56, 24)
+layout_mode = 2
+tooltip_text = "Noise wave"
+icon = ExtResource("icons_wave_noise")
+icon_alignment = 1
+
+[node name="Volume" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage" unique_id=1312459807 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "sound_vol"
+title = "Volume"
+explanation = "how loud it is"
+label_width = 70
+
+[node name="Attack" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage" unique_id=1112825788 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_env_attack"
+title = "Attack"
+explanation = "how slowly it fades in"
+label_width = 70
+
+[node name="Hold" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage" unique_id=1623081910 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_env_sustain"
+title = "Hold"
+explanation = "how long it stays loud"
+label_width = 70
+
+[node name="Punch" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage" unique_id=1949252599 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_env_punch"
+title = "Punch"
+explanation = "extra kick at the start"
+label_width = 70
+
+[node name="Decay" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage" unique_id=959952720 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_env_decay"
+title = "Length"
+explanation = "how long it fades out"
+label_width = 70
+
+[node name="PitchPage" type="VBoxContainer" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages" unique_id=1058207307]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Start" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/PitchPage" unique_id=1043187520 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_base_freq"
+title = "Pitch"
+explanation = "how high it starts"
+label_width = 70
+
+[node name="Minimum" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/PitchPage" unique_id=1062945527 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_freq_limit"
+title = "Minimum"
+explanation = "stops if the pitch falls below this"
+label_width = 70
+
+[node name="Slide" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/PitchPage" unique_id=1745272344 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_freq_ramp"
+title = "Slide"
+explanation = "pitch falls or rises"
+label_width = 70
+
+[node name="Accel" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/PitchPage" unique_id=587761257 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_freq_dramp"
+title = "Accel"
+explanation = "slide speeds up or slows down"
+label_width = 70
+
+[node name="VibDepth" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/PitchPage" unique_id=1016113248 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_vib_strength"
+title = "Vib depth"
+explanation = "how far the pitch wobbles"
+label_width = 70
+
+[node name="VibSpeed" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/PitchPage" unique_id=1061349519 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_vib_speed"
+title = "Vib speed"
+explanation = "how fast it wobbles"
+label_width = 70
+
+[node name="TonePage" type="VBoxContainer" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages" unique_id=979332097]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Duty" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/TonePage" unique_id=1502474228 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_duty"
+title = "Duty"
+explanation = "tone of a square wave"
+label_width = 70
+
+[node name="DutySweep" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/TonePage" unique_id=1341227944 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_duty_ramp"
+title = "Duty sweep"
+explanation = "tone changes over time"
+label_width = 70
+
+[node name="Repeat" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/TonePage" unique_id=894929597 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_repeat_speed"
+title = "Repeat"
+explanation = "restarts the sound quickly"
+label_width = 70
+
+[node name="Jump" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/TonePage" unique_id=662599708 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_arp_mod"
+title = "Jump"
+explanation = "pitch jump part way through"
+label_width = 70
+
+[node name="JumpSpeed" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/TonePage" unique_id=882654230 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_arp_speed"
+title = "Jump speed"
+explanation = "how soon the jump happens"
+label_width = 70
+
+[node name="FiltersPage" type="VBoxContainer" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages" unique_id=99532365]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="LowPass" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/FiltersPage" unique_id=644725843 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_lpf_freq"
+title = "Low pass"
+explanation = "lower is more muffled"
+label_width = 70
+
+[node name="LowSweep" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/FiltersPage" unique_id=101599296 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_lpf_ramp"
+title = "Low sweep"
+explanation = "muffling changes over time"
+label_width = 70
+
+[node name="Resonance" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/FiltersPage" unique_id=60334736 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_lpf_resonance"
+title = "Resonance"
+explanation = "ringing near the low pass"
+label_width = 70
+
+[node name="HighPass" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/FiltersPage" unique_id=1789475241 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_hpf_freq"
+title = "High pass"
+explanation = "higher is thinner"
+label_width = 70
+
+[node name="HighSweep" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/FiltersPage" unique_id=1918990971 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_hpf_ramp"
+title = "High sweep"
+explanation = "thinning changes over time"
+label_width = 70
+
+[node name="Phaser" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/FiltersPage" unique_id=1764859396 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_pha_offset"
+title = "Phaser"
+explanation = "hollow, swirly echo"
+label_width = 70
+
+[node name="PhaseSweep" parent="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/FiltersPage" unique_id=2098451578 instance=ExtResource("19_8vdpa")]
+layout_mode = 2
+property = "p_pha_ramp"
+title = "Phase sweep"
+explanation = "swirl moves over time"
+label_width = 70
+
+[node name="Bottom" type="VBoxContainer" parent="Margin/Layout/Body" unique_id=1646067012]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Actions" type="BoxContainer" parent="Margin/Layout/Body/Bottom" unique_id=581163451]
+layout_mode = 2
+theme_override_constants/separation = 4
+script = ExtResource("responsive")
+vertical_when_wide = true
+
+[node name="Play" type="Button" parent="Margin/Layout/Body/Bottom/Actions" unique_id=1723659020]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Play"
+
+[node name="Mutate" type="Button" parent="Margin/Layout/Body/Bottom/Actions" unique_id=222875340]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "A variation of the current sound"
+text = "Mutate"
+
+[node name="Keep" type="Button" parent="Margin/Layout/Body/Bottom/Actions" unique_id=596603372]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "Keep this sound for later"
+text = "Keep"
+
+[node name="Kept" parent="Margin/Layout/Body/Bottom" unique_id=290072761 instance=ExtResource("kept_row")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Status" parent="Margin/Layout" unique_id=1781801294 instance=ExtResource("22_nptus")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Player" type="AudioStreamPlayer" parent="." unique_id=933377779]
+unique_name_in_owner = true
+
+[node name="Files" type="Node" parent="." unique_id=2045899871]
+unique_name_in_owner = true
+script = ExtResource("26_qydut")
+
+[node name="Dialog" type="FileDialog" parent="Files" unique_id=1575239117]
+unique_name_in_owner = true
+access = 2
+use_native_dialog = true
+favorites_enabled = false
+recent_list_enabled = false
+layout_toggle_enabled = false
+
+[node name="Renderer" type="Node" parent="." unique_id=1866269937]
+unique_name_in_owner = true
+process_mode = 3
+script = ExtResource("27_dqu0s")
+
+[connection signal="pressed" from="Margin/Layout/Header/Undo" to="." method="undo"]
+[connection signal="pressed" from="Margin/Layout/Header/Redo" to="." method="redo"]
+[connection signal="pressed" from="Margin/Layout/Header/Export" to="." method="export"]
+[connection signal="chosen" from="Margin/Layout/Body/Main/Pads" to="." method="make_sound"]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Pads/Coin" to="Margin/Layout/Body/Main/Pads" method="choose" binds= [0]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Pads/Laser" to="Margin/Layout/Body/Main/Pads" method="choose" binds= [1]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Pads/Explode" to="Margin/Layout/Body/Main/Pads" method="choose" binds= [2]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Pads/Power" to="Margin/Layout/Body/Main/Pads" method="choose" binds= [3]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Pads/Hit" to="Margin/Layout/Body/Main/Pads" method="choose" binds= [4]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Pads/Jump" to="Margin/Layout/Body/Main/Pads" method="choose" binds= [5]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Pads/Blip" to="Margin/Layout/Body/Main/Pads" method="choose" binds= [6]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Pads/Random" to="Margin/Layout/Body/Main/Pads" method="choose" binds= [7]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Controls/Column/Heading/Line/Tabs/Shape" to="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced" method="show_page" binds= [0]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Controls/Column/Heading/Line/Tabs/Pitch" to="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced" method="show_page" binds= [1]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Controls/Column/Heading/Line/Tabs/Tone" to="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced" method="show_page" binds= [2]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Controls/Column/Heading/Line/Tabs/Filters" to="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced" method="show_page" binds= [3]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Controls/Column/Heading/Line/Simple" to="." method="set_advanced" binds= [false]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Controls/Column/Heading/Line/AdvancedMode" to="." method="set_advanced" binds= [true]]
+[connection signal="edited" from="Margin/Layout/Body/Main/Controls/Column/Pad/Sliders" to="." method="_on_settings_edited"]
+[connection signal="edited" from="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced" to="." method="_on_settings_edited"]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage/Waves/Square" to="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced" method="_on_wave_pressed" binds= [0]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage/Waves/Saw" to="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced" method="_on_wave_pressed" binds= [1]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage/Waves/Sine" to="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced" method="_on_wave_pressed" binds= [2]]
+[connection signal="pressed" from="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced/Pages/ShapePage/Waves/Noise" to="Margin/Layout/Body/Main/Controls/Column/Pad/Advanced" method="_on_wave_pressed" binds= [3]]
+[connection signal="pressed" from="Margin/Layout/Body/Bottom/Actions/Play" to="Player" method="play"]
+[connection signal="pressed" from="Margin/Layout/Body/Bottom/Actions/Mutate" to="." method="make_similar"]
+[connection signal="pressed" from="Margin/Layout/Body/Bottom/Actions/Keep" to="." method="keep"]
+[connection signal="changed" from="Margin/Layout/Body/Bottom/Kept/Shelf" to="." method="_on_shelf_changed"]
+[connection signal="chosen" from="Margin/Layout/Body/Bottom/Kept/Shelf" to="." method="show_new"]
+[connection signal="message" from="Files" to="." method="set_status"]
+[connection signal="opened" from="Files" to="." method="show_new"]
+[connection signal="file_selected" from="Files/Dialog" to="Files" method="_on_file_selected"]
+[connection signal="rendered" from="Renderer" to="." method="_on_rendered"]
+
+[editable path="Margin/Layout/Header"]
+[editable path="Margin/Layout/Body/Bottom/Kept"]
